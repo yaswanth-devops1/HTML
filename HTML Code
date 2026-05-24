@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>YASWANTH DAIRY FARM | Premium Milk & Milk Products | Hyderabad</title>
+  <!-- Google Fonts + Font Awesome for crisp icons and typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fef9f0 0%, #fff7ed 100%);
+      color: #2c2418;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f0e3d4;
+      border-radius: 12px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c9974b;
+      border-radius: 12px;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 28px 60px;
+    }
+
+    /* hero section with glassmorphic effect */
+    .hero-section {
+      background: rgba(255, 248, 235, 0.92);
+      backdrop-filter: blur(3px);
+      border-radius: 56px;
+      padding: 32px 40px;
+      margin-bottom: 48px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,215,170,0.6);
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo-area h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #B45F2B, #E58C3A);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-area i {
+      background: none;
+      color: #E58C3A;
+      font-size: 2.4rem;
+      background: linear-gradient(145deg, #F7B05E, #E58C3A);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #a7692a;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .city-badge {
+      background: #f3e1cd;
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #6b3f1c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: inset 0 1px 2px #fff9, 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .city-badge i {
+      font-size: 1.2rem;
+      color: #c07d3a;
+    }
+
+    .stats-flex {
+      display: flex;
+      gap: 28px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 32px;
+      padding: 12px 24px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.02);
+      flex: 1;
+      min-width: 150px;
+      border: 1px solid #ffe3c9;
+      transition: all 0.2s;
+    }
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #b86b2c;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: #956b42;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin: 48px 0 24px 0;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, #EAA15F, #F9CF8C);
+      border-radius: 4px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 28px;
+      margin: 30px 0 20px;
+    }
+
+    .product-card {
+      background: #ffffffea;
+      backdrop-filter: blur(2px);
+      border-radius: 42px;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 18px 28px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(245, 195, 119, 0.5);
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 40px -16px rgba(165, 92, 21, 0.25);
+      border-color: #f3bc77;
+    }
+
+    .product-img {
+      height: 200px;
+      background: linear-gradient(125deg, #fff0e0, #ffe5cf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: #c77e38;
+      transition: 0.2s;
+    }
+
+    .product-info {
+      padding: 22px 20px 26px;
+    }
+    .product-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .product-desc {
+      font-size: 0.85rem;
+      color: #735f4b;
+      margin: 10px 0 14px;
+      line-height: 1.4;
+    }
+    .price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #bc6f2c;
+      display: inline-block;
+    }
+    .unit {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #9e7b5b;
+    }
+    .cart-action {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .add-btn {
+      background: #f5e2cf;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #8b4c1d;
+    }
+    .add-btn i {
+      font-size: 1rem;
+    }
+    .add-btn:hover {
+      background: #eccfae;
+      color: #653714;
+      transform: scale(0.96);
+    }
+    .qty-badge {
+      background: #f7e1ca;
+      padding: 6px 12px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+
+    .cart-panel {
+      background: #fff9f2;
+      border-radius: 48px;
+      margin-top: 64px;
+      padding: 28px 32px;
+      box-shadow: 0 15px 35px rgba(99, 57, 24, 0.08);
+      border: 1px solid #ffe2c1;
+      transition: all 0.2s;
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .cart-header h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .clear-cart {
+      background: none;
+      border: 1px solid #deb887;
+      padding: 8px 18px;
+      border-radius: 60px;
+      cursor: pointer;
+      color: #b46622;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .cart-items {
+      max-height: 320px;
+      overflow-y: auto;
+      margin-bottom: 28px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #f3e0ce;
+    }
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-item-title {
+      font-weight: 700;
+    }
+    .cart-item-price {
+      font-size: 0.8rem;
+      color: #b87a3e;
+    }
+    .cart-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .cart-qty-btn {
+      background: #f0e1d2;
+      width: 30px;
+      height: 30px;
+      border-radius: 40px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .cart-total {
+      text-align: right;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 18px 0 16px;
+      border-top: 2px dashed #eccfae;
+      padding-top: 20px;
+    }
+    .checkout-btn {
+      background: linear-gradient(105deg, #db8f44, #c06e28);
+      width: 100%;
+      border: none;
+      padding: 18px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 8px 18px rgba(183, 96, 21, 0.3);
+    }
+    .checkout-btn:hover {
+      background: linear-gradient(105deg, #c27738, #a85c1c);
+      transform: scale(1.01);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2f241b;
+      color: #ffefdb;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      z-index: 1000;
+      box-shadow: 0 8px 20px black;
+      backdrop-filter: blur(8px);
+      font-size: 0.9rem;
+    }
+    .empty-cart-msg {
+      color: #ac8f71;
+      text-align: center;
+      padding: 36px;
+    }
+    @media (max-width: 720px) {
+      .app-container {
+        padding: 16px;
+      }
+      .hero-section {
+        padding: 24px;
+      }
+      .product-title {
+        font-size: 1.4rem;
+      }
+    }
+    button {
+      font-family: inherit;
+    }
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      font-size: 0.75rem;
+      color: #bc9a76;
+    }
+    .yaswanth-badge {
+      background: #eaccb4;
+      border-radius: 28px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #794f28;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  
+  <!-- Hero / Brand area with Yaswanth Dairy Farm -->
+  <div class="hero-section">
+    <div class="brand-row">
+      <div class="logo-area">
+        <h1><i class="fas fa-tractor"></i> Yaswanth Dairy Farm</h1>
+        <div class="tagline"><i class="fas fa-leaf"></i> Farm Fresh · Pure Desi · Hyderabad's Trusted Dairy</div>
+      </div>
+      <div class="city-badge">
+        <i class="fas fa-map-marker-alt"></i> Serving overall Hyderabad · Free Home Delivery
+      </div>
+    </div>
+    <div class="stats-flex">
+      <div class="stat-card"><span class="stat-number">10,000+</span><div class="stat-label">Happy Families</div></div>
+      <div class="stat-card"><span class="stat-number">24/7</span><div class="stat-label">Fresh Stock</div></div>
+      <div class="stat-card"><span class="stat-number">⭐ 4.9</span><div class="stat-label">Customer Love</div></div>
+    </div>
+    <div style="margin-top: 18px;">
+      <span class="yaswanth-badge"><i class="fas fa-certificate"></i> Govt Approved · A2 Milk Specialist</span>
+    </div>
+  </div>
+
+  <!-- Product Catalogue Section -->
+  <div>
+    <div class="section-title"><i class="fas fa-jug"></i> Yaswanth's Premium Dairy Range</div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+
+  <!-- Shopping Cart - Business core application -->
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2><i class="fas fa-shopping-basket"></i> Your Order Basket</h2>
+      <button class="clear-cart" id="clearCartBtn"><i class="fas fa-trash-alt"></i> Clear cart</button>
+    </div>
+    <div id="cartItemsList" class="cart-items">
+      <div class="empty-cart-msg">🛒 Your cart is empty — add fresh Yaswanth Dairy products!</div>
+    </div>
+    <div id="cartTotalDisplay" class="cart-total">Total: ₹0</div>
+    <button class="checkout-btn" id="checkoutBtn"><i class="fas fa-rupee-sign"></i> Place Order · Fresh Delivery</button>
+  </div>
+  <footer>
+    <i class="fas fa-cow"></i> Yaswanth Dairy Farm — pure milk & milk products delivered across Hyderabad (Secunderabad to Gachibowli)
+  </footer>
+</div>
+
+<script>
+  // Product catalog for Yaswanth Dairy Farm
+  const products = [
+    { id: 1, name: "A2 Gir Cow Milk", desc: "Pure A2 milk from grass-fed Gir cows, rich in protein & easy digestion", price: 78, unit: "per litre", icon: "fa-tint" },
+    { id: 2, name: "Full Cream Buffalo Milk", desc: "Thick, creamy & high-fat, perfect for malai & desserts", price: 85, unit: "per litre", icon: "fa-flask" },
+    { id: 3, name: "Yaswanth Desi Ghee", desc: "Traditional bilona ghee, aromatic with grainy texture", price: 580, unit: "500ml jar", icon: "fa-mortar-board" },
+    { id: 4, name: "Farm-Set Curd (Dahi)", desc: "Creamy, probiotic, thick & tangy home-style", price: 52, unit: "400g cup", icon: "fa-apple-alt" },
+    { id: 5, name: "Fresh Paneer Cubes", desc: "Soft, non-sticky, made from farm milk", price: 140, unit: "200g block", icon: "fa-cheese" },
+    { id: 6, name: "White Butter (Salted)", desc: "Rich farm-churned butter, smooth & spreadable", price: 95, unit: "100g", icon: "fa-jug" },
+    { id: 7, name: "Kesar Badam Shake", desc: "No preservatives, real saffron & almond milk shake", price: 49, unit: "200ml bottle", icon: "fa-mug-hot" },
+    { id: 8, name: "Greek Yogurt (High Protein)", desc: "Thick, creamy, sugar-free & gut-friendly", price: 110, unit: "150g cup", icon: "fa-heart" },
+    { id: 9, name: "Milk Peda (Sweet)", desc: "Traditional hyderabadi milk sweet, pure khoya", price: 250, unit: "250g box", icon: "fa-candy-cane" },
+    { id: 10, name: "Chaas (Buttermilk)", desc: "Fresh spiced buttermilk, perfect summer cooler", price: 35, unit: "200ml glass", icon: "fa-blender" }
+  ];
+
+  // Icon mapping for fantastic visuals
+  function getProductIcon(product) {
+    const iconMap = {
+      1: "fas fa-tint",
+      2: "fas fa-flask",
+      3: "fas fa-mortar-board",
+      4: "fas fa-apple-alt",
+      5: "fas fa-cheese",
+      6: "fas fa-jug",
+      7: "fas fa-mug-hot",
+      8: "fas fa-heart",
+      9: "fas fa-candy-cane",
+      10: "fas fa-blender"
+    };
+    return iconMap[product.id] || "fas fa-cow";
+  }
+
+  // Cart state
+  let cart = [];
+
+  function findCartItemIndex(productId) {
+    return cart.findIndex(item => item.id === productId);
+  }
+
+  function saveCart() {
+    localStorage.setItem('yaswanth_dairy_cart', JSON.stringify(cart));
+  }
+
+  function loadCart() {
+    const stored = localStorage.getItem('yaswanth_dairy_cart');
+    if (stored) {
+      try {
+        cart = JSON.parse(stored);
+      } catch(e) { cart = []; }
+    } else {
+      cart = [];
+    }
+    renderCart();
+    renderProductGrid();
+  }
+
+  function addToCart(product, quantity = 1) {
+    const existingIndex = findCartItemIndex(product.id);
+    if (existingIndex !== -1) {
+      cart[existingIndex].quantity += quantity;
+    } else {
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        quantity: quantity,
+        unit: product.unit
+      });
+    }
+    saveCart();
+    renderCart();
+    renderProductGrid();
+    showToast(`🐄 ${product.name} added to basket!`);
+  }
+
+  function updateCartItemQuantity(productId, newQuantity) {
+    const idx = findCartItemIndex(productId);
+    if (idx !== -1) {
+      if (newQuantity <= 0) {
+        cart.splice(idx, 1);
+      } else {
+        cart[idx].quantity = newQuantity;
+      }
+      saveCart();
+      renderCart();
+      renderProductGrid();
+    }
+  }
+
+  function clearCart() {
+    if (cart.length === 0) {
+      showToast("Cart already empty 🥛");
+      return;
+    }
+    cart = [];
+    saveCart();
+    renderCart();
+    renderProductGrid();
+    showToast("Cart cleared successfully");
+  }
+
+  function getCartTotal() {
+    return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  }
+
+  let toastTimeout = null;
+  function showToast(message, duration = 2200) {
+    let existingToast = document.querySelector('.toast-msg');
+    if (existingToast) existingToast.remove();
+    const toast = document.createElement('div');
+    toast.className = 'toast-msg';
+    toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+    document.body.appendChild(toast);
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      if (toast) toast.remove();
+    }, duration);
+  }
+
+  // Render product grid with dynamic add button & quantity badge
+  function renderProductGrid() {
+    const gridContainer = document.getElementById('productGrid');
+    if (!gridContainer) return;
+    gridContainer.innerHTML = '';
+    products.forEach(product => {
+      const cartItem = cart.find(item => item.id === product.id);
+      const qtyInCart = cartItem ? cartItem.quantity : 0;
+      const iconClass = getProductIcon(product);
+      
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-img">
+          <i class="${iconClass}" style="font-size: 4rem;"></i>
+        </div>
+        <div class="product-info">
+          <div class="product-title">
+            ${product.name}
+          </div>
+          <div class="product-desc">${product.desc}</div>
+          <div class="price">₹${product.price} <span class="unit">/${product.unit}</span></div>
+          <div class="cart-action">
+            ${qtyInCart === 0 ? 
+              `<button class="add-btn" data-id="${product.id}"><i class="fas fa-cart-plus"></i> Add to Cart</button>` :
+              `<div class="qty-badge"><i class="fas fa-check-circle"></i> ${qtyInCart} in cart</div>
+               <button class="add-btn adjust-btn" data-id="${product.id}" data-add="1"><i class="fas fa-plus-circle"></i> Add more</button>`
+            }
+          </div>
+        </div>
+      `;
+      gridContainer.appendChild(card);
+      
+      const addBtn = card.querySelector('.add-btn');
+      if (addBtn) {
+        addBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const prodId = parseInt(addBtn.getAttribute('data-id'));
+          const targetProduct = products.find(p => p.id === prodId);
+          if (targetProduct) addToCart(targetProduct, 1);
+        });
+      }
+      const adjustBtn = card.querySelector('.adjust-btn');
+      if (adjustBtn) {
+        adjustBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const prodId = parseInt(adjustBtn.getAttribute('data-id'));
+          const targetProduct = products.find(p => p.id === prodId);
+          if (targetProduct) addToCart(targetProduct, 1);
+        });
+      }
+    });
+  }
+
+  // Render shopping cart with interactive controls
+  function renderCart() {
+    const cartContainer = document.getElementById('cartItemsList');
+    const totalSpan = document.getElementById('cartTotalDisplay');
+    if (!cartContainer) return;
+    
+    if (cart.length === 0) {
+      cartContainer.innerHTML = `<div class="empty-cart-msg"><i class="fas fa-mug-hot"></i> Your Yaswanth cart is empty — add pure dairy delights!</div>`;
+      if (totalSpan) totalSpan.innerHTML = `Total: ₹0`;
+      return;
+    }
+    
+    let itemsHtml = '';
+    cart.forEach(item => {
+      const productOriginal = products.find(p => p.id === item.id);
+      const unitDisplay = productOriginal ? productOriginal.unit : item.unit;
+      itemsHtml += `
+        <div class="cart-item" data-id="${item.id}">
+          <div class="cart-item-info">
+            <span class="cart-item-title">${item.name}</span>
+            <span class="cart-item-price">₹${item.price} / ${unitDisplay}</span>
+          </div>
+          <div class="cart-actions">
+            <button class="cart-qty-btn decrement-qty" data-id="${item.id}">-</button>
+            <span style="min-width: 32px; text-align: center; font-weight: 600;">${item.quantity}</span>
+            <button class="cart-qty-btn increment-qty" data-id="${item.id}">+</button>
+            <button class="cart-qty-btn remove-item" data-id="${item.id}" style="background:#f3d4bc;"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      `;
+    });
+    cartContainer.innerHTML = itemsHtml;
+    
+    const total = getCartTotal();
+    if (totalSpan) totalSpan.innerHTML = `Total: ₹${total.toFixed(2)}`;
+    
+    document.querySelectorAll('.decrement-qty').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = parseInt(btn.getAttribute('data-id'));
+        const cartItem = cart.find(i => i.id === id);
+        if (cartItem) updateCartItemQuantity(id, cartItem.quantity - 1);
+      });
+    });
+    document.querySelectorAll('.increment-qty').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = parseInt(btn.getAttribute('data-id'));
+        const cartItem = cart.find(i => i.id === id);
+        if (cartItem) updateCartItemQuantity(id, cartItem.quantity + 1);
+      });
+    });
+    document.querySelectorAll('.remove-item').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = parseInt(btn.getAttribute('data-id'));
+        updateCartItemQuantity(id, 0);
+      });
+    });
+  }
+
+  // checkout simulation with full Hyderabad delivery confirmation
+  function handleCheckout() {
+    if (cart.length === 0) {
+      showToast("❌ Your cart is empty! Add delicious Yaswanth Dairy products first.");
+      return;
+    }
+    const totalAmount = getCartTotal();
+    const itemSummary = cart.map(i => `${i.name} x${i.quantity}`).join(', ');
+    const userConfirm = confirm(`🛍️ YASWANTH DAIRY FARM - ORDER SUMMARY\n\nItems: ${itemSummary}\nTotal: ₹${totalAmount}\n\n📍 Delivery across Hyderabad (all areas)\n📞 Our team will contact you shortly.\nProceed to place order?`);
+    if (userConfirm) {
+      showToast(`✅ Order placed successfully! ₹${totalAmount} · Yaswanth Dairy will deliver fresh.`, 3800);
+      cart = [];
+      saveCart();
+      renderCart();
+      renderProductGrid();
+    } else {
+      showToast("Order cancelled — continue exploring Yaswanth's range 🥛", 1500);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadCart();
+    const clearBtn = document.getElementById('clearCartBtn');
+    if (clearBtn) clearBtn.addEventListener('click', clearCart);
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    if (checkoutBtn) checkoutBtn.addEventListener('click', handleCheckout);
+  });
+</script>
+</body>
+</html>
